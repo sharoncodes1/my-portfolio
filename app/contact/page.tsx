@@ -177,7 +177,7 @@ export default function ContactPage() {
                   : "text-zinc-500 hover:text-zinc-900"
               }`}
             >
-              sharon@gmail.com
+              ibsharon19@gmail.com
             </a>
           </div>
 
@@ -227,7 +227,7 @@ export default function ContactPage() {
               />
             </a>
             <a
-              href="https://yoursite.com"
+              href="#"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Website"

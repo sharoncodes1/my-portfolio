@@ -1,23 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { motion } from "framer-motion";
 import Image from "next/image";
-import {
-  Home,
-  User,
-  Bookmark,
-  PenLine,
-  Mail,
-  Moon,
-  Sun,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import Header from "../components/Header";
-import DarkModeToggle from "../components/button";
 import Footer from "../components/Footer";
 import { useDarkMode } from "@/app/components/hooks/useDarkMode";
-
 
 interface Project {
   id: number;
@@ -26,175 +14,248 @@ interface Project {
   image: string;
   tags: string[];
   year: string;
-  link?: string;
-  slug?: string
+  live?: string;
+  github?: string;
+  featured?: boolean;
 }
 
 const projects: Project[] = [
   {
     id: 1,
-    title: "Atmosphere For Business",
+    title: "KoloCircle",
     description:
-      "A full-featured SaaS dashboard for business analytics with real-time data visualization and team collaboration tools.",
-    image: "/assets/atmosphere.svg",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
-    year: "2025",
-    link: "https://www.atmosphere.ng/",
-        slug: "atmosphere",       
-
+      "A full-stack digital savings platform with group contributions, secure wallets, and Paystack integration.",
+    image: "/assets/api.jpg",
+    tags: ["Python", "Flask", "MySQL", "SQLAlchemy", "Paystack"],
+    year: "2026",
+    github: "https://github.com/sharoncodes1/KoloCircle",
+    live: "https://kolocircle.onrender.com/",
+    featured: true,
   },
   {
     id: 2,
-    title: "Blanksheet",
+    title: "SellerHQ",
     description:
-      "A minimal writing and note-taking app built for distraction-free long-form content creation.",
-    image: "/assets/bla.svg",
-    tags: ["React", "Figma", "WCAG"],
-    year: "2025",
-    link: "https://www.blanksheet.co/",
-        slug: "blanksheet-lms",   
-
+      "A marketplace experience with secure authentication, CRUD flows, and a MySQL-backed admin dashboard.",
+    image: "/assets/3d.jpg",
+    tags: ["Python", "Flask", "MySQL", "Authentication", "CRUD"],
+    year: "2026",
+    github: "https://github.com/sharoncodes1/sell",
+    featured: true,
   },
   {
     id: 3,
-    title: "Techbleat Website",
+    title: "MyBlog",
     description:
-      "Marketing website and blog platform for a tech media brand, focused on performance and editorial clarity.",
-    image: "/assets/bleat.svg",
-    tags: ["Next.js", "Vue.js", "Jest"],
-    year: "2024",
-    link: "https://techbleat.co.uk/",
-        slug: "techbleat",     
-
+      "A blogging platform with session management, content editing, and Flask-powered persistence.",
+    image: "/assets/markup.jpg",
+    tags: ["Python", "Flask", "MySQL", "SQLAlchemy", "Sessions"],
+    year: "2026",
+    github: "https://github.com/sharoncodes1/MyBlog",
+    featured: true,
   },
   {
     id: 4,
-    title: "MyNaijaMarket",
+    title: "Atmosphere For Business",
     description:
-      "An e-commerce platform connecting local farmers directly to consumers with real-time inventory and order tracking.",
-    image: "/assets/markt.svg",
-    tags: ["React", "TypeScript", "Cypress"],
-    year: "2023",
-    link: "#",
-        slug: "mynaijamarket",   
-
+      "Contributed to a SaaS analytics dashboard with reusable React components and polished product interactions.",
+    image: "/assets/atmosphere.svg",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind"],
+    year: "2025",
+    live: "https://www.atmosphere.ng/",
   },
   {
     id: 5,
-    title: "Blogr",
-    description:"A blog page",
-    image: "/assets/Blog.svg",
-    tags: ["React", "TypeScript", "css"],
-    year: "2023",
-    link: "https://shashacodes.github.io/tailwind-6b2/index.html",
-        slug: "blogr",            
-
+    title: "BlankSheet LMS",
+    description:
+      "An educational platform built with React and Next.js focused on responsive layouts and clarity.",
+    image: "/assets/bla.svg",
+    tags: ["React", "Next.js", "TypeScript", "Tailwind"],
+    year: "2025",
+    live: "https://www.blanksheet.co/",
   },
+  {
+    id: 6,
+    title: "FarmFind",
+    description:"FarmFind is a direct-to-consumer marketplace that lets farmers sell their produce straight to buyers, cutting out middlemen so farmers earn more and consumers get fresher, more affordable food.",
+    image: "/assets/farm.jpg",
+    tags: ["React", "Next.js", "TypeScript", "Tailwind"],
+    year: "2025",
+    github: "https://github.com/sharoncodes1/farmfind",
+    live: "https://farmfind-7p5h.vercel.app/",
+  },
+  // {
+  //   id: 6,
+  //   title: "Techbleat",
+  //   description:
+  //     "Marketing website and blog platform focused on performance, responsive design, and editorial experience.",
+  //   image: "/assets/bleat.svg",
+  //   tags: ["Next.js", "React", "TypeScript"],
+  //   year: "2024",
+  //   live: "https://techbleat.co.uk/",
+  // },
+  // {
+  //   id: 7,
+  //   title: "MyNaijaMarket",
+  //   description:
+  //     "E-commerce platform connecting local farmers directly to consumers with inventory management and order tracking.",
+  //   image: "/assets/markt.svg",
+  //   tags: ["React", "TypeScript", "REST API"],
+  //   year: "2023",
+  //   live: "#",
+  // },
 ];
 
 export default function ProjectPage() {
-const { darkMode, toggleDarkMode } = useDarkMode();
-  const [hovered, setHovered] = useState<number | null>(null);
-    const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const { darkMode, toggleDarkMode } = useDarkMode();
+  const bg = darkMode
+    ? "bg-zinc-950 text-zinc-100"
+    : "bg-[#f0efed] text-zinc-900";
+  const muted = darkMode ? "text-zinc-400" : "text-zinc-500";
+  const surface = darkMode
+    ? "bg-zinc-900/90 border-zinc-800"
+    : "bg-white/80 border-zinc-200";
+  const border = darkMode ? "border-zinc-800" : "border-zinc-200";
+  const soft = darkMode
+    ? "bg-zinc-800/80 text-zinc-200"
+    : "bg-zinc-100 text-zinc-700";
 
   return (
-    <div
-      className={`min-h-screen transition-colors duration-300 ${
-        darkMode ? "bg-zinc-900 text-zinc-100" : "bg-[#f0efed] text-zinc-900"
-      }`}
-    >
-<div className="w-full max-w-3xl mx-auto px-6 lg:px-8"><Header darkMode={darkMode} activePage="projects" />
+    <div className={`min-h-screen transition-colors duration-300 ${bg}`}>
+      <div className="mx-auto w-full max-w-3xl px-6 lg:px-8">
+        <Header darkMode={darkMode} activePage="projects" />
 
-
-        <div className="mb-8">
-          <h1 className="text-2xl font-extrabold tracking-tight mb-0.5">
-            SHARON IBANGA
-          </h1>
-          <p
-            className={`text-xs ${
-              darkMode ? "text-zinc-400" : "text-zinc-500"
-            }`}
+        <motion.main
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="space-y-6 pb-8"
+        >
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.05 }}
           >
-            Frontend Engineer · React · Next.js · TypeScript
-          </p>
-        </div>
+            <div className={`rounded-[28px] border p-6 shadow-sm ${surface}`}>
+              <h1 className="text-2xl font-black tracking-tight">
+                SHARON IBANGA
+              </h1>
+              <p className={`mt-2 text-sm leading-relaxed ${muted}`}>
+                I create premium, recruiter-friendly products across frontend
+                experiences and Python-based full-stack solutions.
+              </p>
+            </div>
+          </motion.section>
 
-        <section className="mb-8 ">
-          <h2 className="text-lg font-semibold mb-1">Project</h2>
-          <p
-            className={`text-sm leading-relaxed ${
-              darkMode ? "text-zinc-400" : "text-zinc-500"
-            }`}
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
-            A selection of things I&apos;ve built — from SaaS products to
-            marketing sites. Each project reflects my focus on performance,
-            usability, and clean architecture.
-          </p>
-        </section>
+            <div className={`rounded-[24px] border p-5 shadow-sm ${surface}`}>
+              <h2 className="text-sm font-semibold uppercase tracking-[0.2em]">
+                Projects
+              </h2>
+              <p className={`mt-2 text-sm leading-relaxed ${muted}`}>
+                A selection of work that blends elegant interfaces with backend
+                depth, especially in Python, Flask, and data-driven product
+                experiences.
+              </p>
+            </div>
+          </motion.section>
 
-        <div className="space-y-4 mb-10">
-          {projects.map((project, index) => (
-            <a
-              key={project.id}
-              href={project.link ?? "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              onMouseEnter={() => setHovered(project.id)}
-              onMouseLeave={() => setHovered(null)}
-                            style={{ transitionDelay: `${200 + index * 80}ms` }}
- 
-             className={`project-text-wrap  block rounded-xl overflow-hidden transition-all duration-500 group
-                ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}
-                ${darkMode ? "bg-zinc-800 hover:bg-zinc-700" : "hover:bg-zinc-50"}
-                ${hovered === project.id ? "shadow-md scale-[1.01]" : "shadow-sm scale-100"}
-              `}
-            >
-<Link href={`/projects/${project.slug}`} className="project-image-wrap block w-full h-80">
-              <div className="relative max-w-[966px] h-80 overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+<div className="grid gap-4">
+            {projects.map((project, index) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.12 + index * 0.05 }}
+                whileHover={{ y: -4, scale: 1.01 }}
+                className={`overflow-hidden rounded-[24px] border shadow-sm transition ${surface}`}
+              >
+                <div
+                  className={`relative h-48 overflow-hidden ${project.featured ? "bg-gradient-to-br from-cyan-500/20 via-fuchsia-500/10 to-transparent" : "bg-zinc-100/70 dark:bg-zinc-800/70"}`}
+                >
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover"
                   />
-<div className="project-image-overlay">
-    <span className="project-image-label">More Details →</span>
-  </div>
-
-              </div>
-                  </Link>
-
-              <div className="p-4">
-                <div className="flex items-start justify-between gap-2 mb-1.5">
-                  <h3 className="text-sm font-semibold leading-snug">
-                    {project.title}
-                  </h3>
- <span className={`project-live-label ${darkMode ? "text-zinc-400" : "text-zinc-500"}`}>
-    Go to Live Project
-    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
-    </svg>
-  </span>
-
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                  <div className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
+                    {project.year}
+                  </div>
                 </div>
+                <div className="p-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-base font-semibold">
+                        {project.title}
+                      </h3>
+                      <p className={`mt-2 text-sm leading-relaxed ${muted}`}>
+                        {project.description}
+                      </p>
+                    </div>
+                    {project.featured && (
+                      <span
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] ${soft}`}
+                      >
+                        Full-Stack
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={`rounded-full px-3 py-1 text-xs ${soft}`}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-5 flex flex-wrap justify-between gap-3">
+                    {/* GitHub Button */}
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-zinc-700 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
+                      >
+                        <Github size={16} />
+                        GitHub
+                      </a>
+                    )}
+                    {/* Live Demo / View Project Button */}
+                    {project.live && project.live !== "#" && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-sm font-semibold transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
+                      >
+                        <ArrowUpRight size={16} />
+                        View Project
+                      </a>
+                    )}
+                    {project.live === "#" && (
+                      <span className="inline-flex items-center gap-2 rounded-full border border-zinc-300 px-4 py-2 text-sm font-semibold text-zinc-400 dark:border-zinc-700">
+                        <ArrowUpRight size={16} />
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
 
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <hr
-          className={`mb-6 ${darkMode ? "border-zinc-700" : "border-zinc-300"}`}
-        />
-
-<Footer darkMode={darkMode}
-  onToggle={toggleDarkMode}
-  mounted={mounted}
- />
+          <hr className={`border ${border}`} />
+          <Footer darkMode={darkMode} onToggle={toggleDarkMode} />
+        </motion.main>
       </div>
     </div>
   );

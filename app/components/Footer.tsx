@@ -19,7 +19,7 @@ export default function Footer({ darkMode, onToggle, mounted = true }: FooterPro
         © 2026 Sharon Ibanga 
       </p>
       <div className="flex items-center gap-4">
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <a href="http://linkedin.com/in/sharon-ibanga-511894177" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
           <Image
             src="/assets/link.svg"
             alt="LinkedIn"
@@ -28,7 +28,7 @@ export default function Footer({ darkMode, onToggle, mounted = true }: FooterPro
             className={`opacity-60 hover:opacity-100 transition-opacity ${darkMode ? "invert " : ""}`}
           />
         </a>
-        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <a href="https://github.com/sharoncodes1" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
           <Image
             src="/assets/git.svg"
             alt="GitHub"
